@@ -5,7 +5,7 @@ description: Competitive UI/UX analysis for a screen redesign. Pulls Mobbin refe
 
 # Mobbin Pattern Scout
 
-A product-design workflow for redesigning one screen (e.g. "My Account") using competitor patterns from Mobbin, with Figma as the working canvas.
+A product-design workflow for redesigning one screen (any product, any screen: onboarding, checkout, home, profile, settings…) using competitor patterns from Mobbin, with Figma as the working canvas.
 
 The loop: **references → IA analysis → wireframes → designer corrections → hi-fi → targeted re-search when stuck on a decision.**
 
@@ -17,7 +17,7 @@ The loop: **references → IA analysis → wireframes → designer corrections �
 
 ## Ground rules
 
-- **Evidence, not verdicts.** Competitor frequency is input. Product bets (e.g. gamification placement, brand moments) belong to the designer. Before generating layouts, ask which decisions are fixed, or state your assumptions on the canvas.
+- **Evidence, not verdicts.** Competitor frequency is input. Product bets (e.g. feature placement, brand moments) belong to the designer. Before generating layouts, ask which decisions are fixed, or state your assumptions on the canvas.
 - **Be honest about coverage.** Mark anything Mobbin didn't capture. Never imply a page is complete when it isn't.
 - **Don't overwrite work.** For every iteration, duplicate frames into a new labelled board or section (v2, v3…). Only edit a frame in place when the designer explicitly asks for an edit.
 - **Check visually after every write.** Screenshot the result and look for overflow, clipped text, icons outside containers and invisible text before reporting back.
@@ -27,17 +27,17 @@ The loop: **references → IA analysis → wireframes → designer corrections �
 
 ### 1. Understand the target screen
 - `create_session` with the file key, then `get_screenshot` and `get_metadata` on the node.
-- List its sections top to bottom and what each one does. Note the product type (e.g. cashback/rewards app) to steer the searches.
+- List its sections top to bottom and what each one does. Note the product type and category (e.g. fintech, e-commerce, travel, SaaS) to steer the searches.
 
 ### 2. Search references (broad pass)
-- Run 2–3 `search_screens` queries in parallel on the same platform. Use one intent per query, e.g. "cashback rewards app account screen with earnings balance" and "shopping app my account screen with wallet balance and membership tier".
-- Look at the returned images; don't pick from metadata. Choose about 5 that each teach something specific: a direct competitor, a tier/membership pattern, a dense-but-organised hub, a progress-first layout.
+- Run 2–3 `search_screens` queries in parallel on the same platform. Use one intent per query, e.g. "<category> app <screen> with <key content>" and "<adjacent category> app <screen> with <distinctive pattern>", such as "travel app checkout with price breakdown" and "food delivery app checkout with saved payment methods".
+- Look at the returned images; don't pick from metadata. Choose about 5 that each teach something specific: a direct competitor, an adjacent-category take on the same screen, a dense-but-organised layout, a minimal or progress-first layout.
 - Cite every screen with its `mobbin_url`.
 
 ### 3. Get full pages, not just the first fold
 - Mobbin iOS screens are single viewports (about 1179×2676). Scrolled parts are stored as **separate screens inside flows**, and only for some apps.
-- For each chosen app, run `search_flows` with "<App> account tab". Find the flow that contains the screen you picked and take its scrolled segments.
-- Check segments visually: drop modals, edit-profile screens and different-state duplicates. Make a contact sheet (PIL) to compare candidates quickly.
+- For each chosen app, run `search_flows` with "<App> <screen name>". Find the flow that contains the screen you picked and take its scrolled segments.
+- Check segments visually: drop modals, sub-screens and different-state duplicates. Make a contact sheet (PIL) to compare candidates quickly.
 - Where part of a page isn't captured, say so. On the canvas, add a dashed orange box reading "Not captured on Mobbin".
 
 ### 4. Place references in Figma
@@ -48,19 +48,19 @@ The loop: **references → IA analysis → wireframes → designer corrections �
 
 ### 5. Analyse information architecture
 Build an IA board in Figma:
-- **Section maps:** one column per app, the target screen first. Number the sections top to bottom and give each a colour bar for its job: Identity & status, Balance & earnings, Owned items & activity, Gamification & progress, Promos & cross-sell, Profile completion, Account & settings, Help & legal, Mixed purpose.
+- **Section maps:** one column per app, the target screen first. Number the sections top to bottom and give each a colour bar for its job. Derive the job categories from the screen type (about 6–9, plus "Mixed purpose"); for a checkout, for instance: Order summary, Delivery, Payment, Pricing & fees, Promos & upsell, Trust & legal, Primary action.
 - **Matrix:** for each content type, the section number where it first appears in each app ("—" if absent).
-- **Key findings with numbers:** for example, "10 sections vs competitor average 6.6", "money split across 3 blocks", "no settings/help on page", "two entry points to the same history".
+- **Key findings with numbers:** for example, "10 sections vs competitor average 6.6", "key figure split across 3 blocks", "no help entry on page", "two entry points to the same destination".
 - State data limits: gaps in captures and tagging judgement calls.
 
 ### 6. Generate wireframe directions
-- Make 3 lo-fi grayscale wireframes at 375 width, each a different direction built on the findings, e.g. A "Wallet first" (Rakuten-like), B "Status first" (Marriott/adidas-like), C "Compact hub" (Grab/foodpanda-like).
+- Make 3 lo-fi grayscale wireframes at 375 width, each a different direction built on the findings, e.g. A "<primary content> first", B "<secondary goal> first", C "Compact hub", each naming the reference apps it draws on.
 - Under each, add an annotation card: "What it fixes" (mapped to the findings) and "Trade-off".
 - Add a red **first-fold line at 812 pt** with a label, so fold placement can be checked.
 - Expect designer corrections such as:
-  - must-stay-above-fold items (e.g. Achievements)
-  - hierarchy between figures (e.g. lifetime earnings above available-to-withdraw)
-  - grouping (e.g. lifetime earnings with tier)
+  - must-stay-above-fold items
+  - hierarchy between elements (which figure or action leads)
+  - grouping (which items belong together)
   - removals
 
   Apply each round as a new labelled board (v2, v3, v4…). Add a "What changed" note and re-check the fold.
@@ -85,7 +85,7 @@ When the designer is torn between two options (e.g. full-bleed brand header vs w
 
 | Problem | Cause | Fix |
 |---|---|---|
-| Can't edit the product's text | The brand font (e.g. "ShopBack Sans") isn't available to the plugin runtime | You can still clone, move and recolour fills, and change layout sizing. Characters and `textAutoResize` can't change. Keep the existing copy, and create new labels in Inter Bold named "apply <text style>". List the copy changes the designer must make by hand. |
+| Can't edit the product's text | The product's custom brand font isn't available to the plugin runtime | You can still clone, move and recolour fills, and change layout sizing. Characters and `textAutoResize` can't change. Keep the existing copy, and create new labels in Inter Bold named "apply <text style>". List the copy changes the designer must make by hand. |
 | New text renders with width 0 | Font is listed but has no usable glyphs (e.g. SF Pro) | Use Inter. Check `width > 0` after creating text. |
 | Tile icons spill outside their tiles | Tiles reflowed into a new grid; inner frames' sizing changed | Keep the design system's original grid, or rebuild the row so tiles and inner frames have FILL sizing. Check bounds programmatically. |
 | Background stretches a card over the page | Art child lost absolute positioning | Insert as an absolute child after auto layout settles, then lock it. |

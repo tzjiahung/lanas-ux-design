@@ -27,7 +27,7 @@ Or place them in a project's `.claude/skills/` to scope them to that project. Ot
 
 ## Usage
 
-- **mobbin-pattern-scout**: share a Figma link to the screen you're redesigning and ask your agent to find competitor patterns, e.g. *"Find Mobbin references for this My Account screen and suggest layouts."*
+- **mobbin-pattern-scout**: share a Figma link to the screen you're redesigning and ask your agent to find competitor patterns, e.g. *"Find Mobbin references for this checkout screen and suggest layouts."*
 - **new-component-checker**: share a Figma link to the new component and the design-system page it should follow, e.g. *"Does this new card follow our design system? Fix it."*
 
 ## Contributing
